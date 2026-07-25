@@ -1,6 +1,6 @@
-# [Project name]
+# OCSE Pal Website
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A marketing website for Orchids Central School of Excellence — Pal Campus, Jodhpur. Captures admission enquiries and provides an AI FAQ chat widget for parents.
 
 ## Run & Operate
 
@@ -22,15 +22,27 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/ocse-website/src/config/site.ts` — single source of truth for all business info (name, phone, address, fees, FAQs, facilities)
+- `artifacts/ocse-website/src/` — React + Vite frontend (pages in `src/pages/`, layout in `src/components/layout/`)
+- `artifacts/api-server/src/routes/enquiry.ts` — admission enquiry relay endpoint
+- `artifacts/api-server/src/routes/chat.ts` — AI FAQ chat endpoint (rule-based fallback + optional OpenAI)
+- `lib/api-spec/openapi.yaml` — API contract (enquiry + chat endpoints)
+- `artifacts/ocse-website/public/ocse-logo.png` — downloaded OCSE group logo
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- **Tier A (lead-capture only):** No admin login, no persisted booking data. Every enquiry routes to email/WhatsApp relay (placeholders in `enquiry.ts`).
+- **URL-override system:** `site.ts` reads query params (`?name=...&phone=...`) for easy multi-campus reuse, always renders canonical tag without params.
+- **AI chat grounded in `site.ts`:** Backend chat route uses rule-based FAQ matcher by default; upgrades to GPT-4o-mini if `OPENAI_API_KEY` is set. Key is never exposed client-side.
+- **Light mode only:** No dark mode — school audience responds better to warm/bright UI.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- 8-page responsive marketing site: Home, About, Academics, Admissions, Faculty, Facilities, Gallery, Contact + 404
+- Admission enquiry form with honeypot spam protection
+- AI FAQ chat widget (desktop, bottom-right)
+- Floating Call + WhatsApp buttons (mobile)
+- All content editable via `site.ts` — no hardcoded business info in components
 
 ## User preferences
 

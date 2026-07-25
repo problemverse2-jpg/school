@@ -1,0 +1,278 @@
+# Website Strategy & Emergent Handoff — Orchids Central School of Excellence (Pal, Jodhpur)
+
+**Status:** GBP could not be accessed directly — reason: the shortened Maps link resolves to a JavaScript-rendered Google Maps page that the fetch tool cannot execute. The destination URL, however, revealed the business name and coordinates, which were used to reconstruct listing data via general web search (Justdial, school-directory sites, and the school's own domains). Treat all figures below as needing final confirmation against the live GBP dashboard.
+
+---
+
+## 0. Identified Business
+
+- **Name:** Orchids Central School Of Excellence (OCSE) — Pal campus
+- **Address:** Kh. No. 462/2, Pal–Sangariya Bypass Road, Abhishek Nagar, Pal, Jodhpur – 342014, Rajasthan `[Source: web search]`
+- **Phone:** 08460280193 `[Source: web search — Justdial listing for this location]`
+- **Category:** CBSE-affiliated, co-educational day school, Nursery–Class 12 `[Source: web search]`
+- **Rating:** 4.9/5 from 56 ratings on this specific Pal listing `[Source: web search — Justdial]`. Note: OCSE operates several distinct campuses across Jodhpur (Pal, Banar/Jodhpur Cantt, Shastri Nagar, Chopasni Housing Board) with separate listings and different ratings/curricula — this build is scoped to the **Pal campus only**, matching the GBP link provided.
+- **Year established (this listing):** 2017 `[Source: web search — Justdial]`. Some group-level materials reference a longer legacy (2003) tied to the wider Central Academy/Orchids International School heritage that OCSE was formed from `[Source: web search]` — **`[PLACEHOLDER — confirm exact establishment year for the Pal campus with the client]`**.
+- **Board:** CBSE `[Source: web search]`
+
+---
+
+## RESEARCH SUMMARY
+
+| Field | Finding | Source |
+|---|---|---|
+| Services | Nursery–Class 12, day school, co-ed | web search |
+| Recurring praise | Directory reviews for the OCSE network (not this listing specifically) mention supportive staff, structured curriculum, modern facilities `[Source: web search]` — **`[PLACEHOLDER — pull actual review text for the Pal listing once GBP is accessible]`** | web search |
+| Facilities described in OCSE group marketing | Smart classrooms, playgrounds, basketball court, auditorium, medical room, manned entry points, security systems, fire alarms, parking `[Source: web search]` — this exact language appears across multiple OCSE campus pages, so treat as **group-standard positioning to confirm for Pal specifically**, not verified site-specific fact | web search |
+| Fees | Nursery reported around Rs. 3,459/month for this Pal listing, positioned as below the Jodhpur nursery average `[Source: web search — uniapply]` | web search |
+| Brand story | OCSE describes itself as combining the legacy of Orchids International School and Central Academy, part of the K12 Techno Services group `[Source: web search]` | web search |
+| Competitive landscape | Several CBSE/day schools operate in the same Pal/Basni/Sangariya corridor with similar positioning (established local day schools, some larger campuses with sizeable grounds) — described generically per research rules, not by name | web search |
+| Photos | Not independently verified — `[PLACEHOLDER — confirm available GBP photo count/quality]` |
+| Hours | Not confirmed — `[PLACEHOLDER]` |
+| Target audience | Parents of Nursery–Class 12 students in the Pal/Sangariya Bypass corridor of Jodhpur seeking an affordable, modern, CBSE day school | inferred from category + fee positioning |
+| Primary conversion goal | "Enquire for Admission" (per category table) |
+
+Never-invent guardrail applied: no reviews, ratings, staff names, awards, or exact statistics are fabricated below. All figures either carry a source tag or a `[PLACEHOLDER]` flag.
+
+---
+
+## SCOPE DECLARATION
+
+- **Tier: A (Lead-capture).** All admission enquiries route to a serverless-relayed form (email/WhatsApp). No persisted scheduling/seat-booking backend. Copy says "Enquire for Admission — our admissions team will contact you," never "instant seat booking."
+- **Admin/Auth (6C): No login/admin area.** Default for Tier A.
+- **AI integration (Section 15): INCLUDED** — a lightweight FAQ/concierge widget grounded only in `site.ts` content (fees range, curriculum, facilities, timings, contact), deferring anything else to WhatsApp/call.
+
+---
+
+## 1. BUSINESS ANALYSIS
+
+- **Offer:** CBSE Nursery–Class 12 day schooling at a moderate fee point relative to Jodhpur city averages.
+- **Ideal customer:** Parents in the Pal/Sangariya/Abhishek Nagar catchment area wanting an established, modern CBSE school without premium-tier fees.
+- **Differentiators (sourced):** below-average nursery fees for the city `[Source: web search]`; part of a larger multi-campus group brand (OCSE/K12 Techno Services) which can lend credibility `[Source: web search]`.
+- **Friction points the site should solve:** parents currently have to cross-reference third-party directories (Justdial, ezyschooling, uniapply) to piece together fees, facilities, and contact details for this specific campus — a dedicated site consolidates that and removes confusion with OCSE's other Jodhpur campuses.
+- **Primary conversion goal:** "Enquire for Admission" lead form + click-to-call/WhatsApp.
+
+## 2. WEBSITE CONCEPT
+Warm, trustworthy, "modern Indian K-12 school" visual direction: bright but calm, photography-led hero, generous whitespace, rounded-corner cards for facility/program blocks. Light-mode only is sufficient for a school site (dark mode adds little value for this audience and risks looking corporate rather than warm). Fit justification: parents making a multi-year enrollment decision respond to warmth + credibility signals more than trend-driven dark UI.
+
+## 3. COLOR PALETTE
+- Primary: `#1E5A8E` (trust-blue, common to CBSE-school branding) — on white, contrast ratio ≈ 6.3:1 (passes AA body text)
+- Secondary: `#F2A93B` (warm accent, used for CTAs/highlights) — on `#1E2A38` dark text, ≈ 3.4:1, large-text only
+- Background: `#FAFAF8`
+- Surface (cards): `#FFFFFF`
+- Text: `#1E2A38` on background ≈ 13.9:1
+- Muted text: `#5B6672` on background ≈ 4.6:1 (passes AA body)
+- Button default: `#1E5A8E`, hover: `#164569`
+Justification: blue reads as institutional/trustworthy (standard for education sector), warm orange accent softens it for a K-12 audience without undermining credibility.
+
+## 4. TYPOGRAPHY
+- Heading: **Poppins** (600/700) — friendly but structured, common in Indian ed-tech/school sites
+- Body: **Inter** (400/500)
+- Heading scale: H1 40/32(mobile) → H2 30/26 → H3 22/20
+- Body: 16px desktop / 15px mobile
+- Buttons: Inter 600, 15px
+
+## 5. LOGO DIRECTION
+Note: OCSE already has an established group mark (orchid motif + "OCSE" wordmark per its network sites) `[Source: web search]`. **Do not replace it** — if the client has the existing logo file, use it as-is; if only a description is available, a close-refinement direction would keep the orchid-flower icon in the primary blue, paired with a clean wordmark, horizontal lockup for header + a simplified orchid-icon-only favicon.
+
+## 6. WEBSITE STRUCTURE
+Per category table (School → Academics, Admissions, Faculty, plus standard Home/About/Contact), Tier A throughout:
+Home · About · Academics · Admissions (Tier A enquiry form) · Faculty · Facilities · Gallery · Contact
+
+### 6A. Responsive Breakpoints
+```
+mobile:  320px – 639px   (base, no prefix)
+sm:      640px – 767px
+md:      768px – 1023px  (tablet)
+lg:      1024px – 1279px (small desktop)
+xl:      1280px+         (desktop)
+```
+
+### 6B. Backend Spec
+**Tier A — no backend data layer required beyond the contact-form relay; this subsection is skipped.**
+
+### 6C. Admin/Auth Declaration
+**No login/admin area.**
+
+## 7. HOMEPAGE STRUCTURE
+1. **Hero** — school name, "CBSE Nursery–XII in Pal, Jodhpur," primary CTA "Enquire for Admission," secondary CTA "Call Now." Mobile: stacked, image below text; desktop: split layout.
+2. **Why OCSE Pal** — 3–4 cards (curriculum, facilities, safety, affordability) — `[PLACEHOLDER photos/facility confirmations]`.
+3. **Academics snapshot** — grade bands offered, board affiliation.
+4. **Facilities strip** — icon + short line per facility, sourced only from confirmed list.
+5. **Admissions CTA band** — fee-range framed honestly ("fees starting from ~₹3,459/month for Nursery — confirm exact structure with admissions").
+6. **Reviews** — placeholder block, populate only with real, permission-cleared reviews.
+7. **FAQ**
+8. **Final CTA + map**
+
+### 7B. UI State Coverage
+Empty, loading, success, error, 404, and offline states all required; offline fallback = static "You're offline" banner via a Service Worker fetch-failure handler.
+
+## 8. WEBSITE COPY (direction, not final copy)
+- Hero heading: "Where Every Child's Potential Finds Its Foundation" (tone match to existing group messaging, not verbatim-copied)
+- Subhead: "CBSE education from Nursery to Class 12, in the heart of Pal, Jodhpur."
+- Primary CTA: "Enquire for Admission" · Secondary: "Call the School"
+- No invented rankings/stats; fee mention must be phrased as approximate and "subject to confirmation."
+
+## 9. IMAGE DIRECTION
+Bright, natural daylight campus/classroom photography; candid (not posed) student shots preferred; avoid stock imagery of non-Indian classrooms. Use only licensed stock or client-supplied photos — never pull GBP photos without confirmed permission.
+
+## 10. ANIMATIONS & INTERACTIONS
+Smooth scroll, on-scroll fade/slide reveals, subtle hover lift on cards, sticky nav with shrink-on-scroll, animated counters for grade range/years (only using confirmed numbers), mobile hamburger menu, all gated behind `prefers-reduced-motion`.
+
+## 11. MOBILE EXPERIENCE
+Sticky "Call" + "WhatsApp" floating buttons, ≥44px touch targets, single-column gallery, click-to-call on phone number throughout.
+
+### 11B. Performance Budget
+Lighthouse ≥90 mobile/≥95 desktop; route JS ≤200KB gzipped; WebP/AVIF + srcset + lazy-load below fold; LCP ≤2.5s (4G); CLS ≤0.1; static assets `Cache-Control: public, max-age=31536000, immutable`; HTML `no-cache`; CDN (Vercel Edge/Cloudflare).
+
+## 12. LOCAL SEO STRATEGY
+- Target phrases: "CBSE school Pal Jodhpur," "school Sangariya Bypass Road Jodhpur," "nursery admission Pal Jodhpur"
+- Title: "Orchids Central School of Excellence, Pal Jodhpur | CBSE Nursery–XII"
+- Schema: `School` / `EducationalOrganization` (LocalBusiness subtype)
+- NAP consistency across site/GBP/Justdial/ezyschooling listings — flag the multi-campus naming overlap as a real SEO risk to resolve (disambiguate "Pal" in all NAP mentions).
+- No ranking guarantees.
+
+### 12B. SEO Completeness
+`robots.txt`, generated `sitemap.xml`, OG + Twitter Card tags from `site.ts`, canonical URL rendered regardless of query params.
+
+## 13. ACCESSIBILITY & COMPLIANCE
+WCAG 2.2 AA throughout; `aria-live="polite"` region for form feedback; automated axe-core check in CI failing on critical/serious; cookie/privacy notice placeholder; editable Privacy Policy/Terms placeholders flagged for client legal review.
+
+## 13B. SECURITY & PLATFORM SAFETY
+Full stack as specified in the master template: forced HTTPS, CSP/X-Content-Type-Options/X-Frame-Options/Referrer-Policy/HSTS headers, CORS allow-listing the production domain only, SSRF N/A (no server-side user-controlled fetches), CSRF not required (stateless public form, no admin area), no inline secrets, server-side input validation/sanitization, output escaping, Upstash-Redis-backed rate limiting (5 req/min/IP) with a honeypot field, `npm audit` blocking in CI, no exposed config/admin routes. Framed as "security best practices implemented," never "unhackable" or "penalty-proof."
+
+## 13C. LOGGING & MONITORING
+Sentry on frontend (error boundary) + serverless function; UptimeRobot pinging homepage every 5 min; every successful admission enquiry also logged to a fallback store (Sheet webhook) so no lead is lost if the email/WhatsApp relay fails. Wired up before handoff, not deferred.
+
+## 14. CONVERSION FEATURES
+Call button, WhatsApp button, admission enquiry lead form, directions/map embed, downloadable brochure/fee-structure PDF (once client supplies a real one).
+
+## 15. AI INTEGRATION
+**Included:** a small FAQ/concierge chat widget answering questions about grades offered, board, approximate fee range, facilities, timings, and location — grounded strictly in `site.ts` content, explicitly instructed to say "let me connect you with our admissions team" for anything else, routing to WhatsApp/call. Server-side LLM key only, same shared rate limiter as the rest of the site.
+
+---
+
+## 16. FINAL EMERGENT PROMPT (paste-ready)
+
+Build a responsive marketing website for **Orchids Central School of Excellence — Pal Campus, Jodhpur**, a CBSE-affiliated co-educational day school offering Nursery through Class 12 at Kh. No. 462/2, Pal–Sangariya Bypass Road, Abhishek Nagar, Jodhpur – 342014. This is a **Tier A (lead-capture only)** build — every "Enquire" and "Admissions" action submits to a serverless-relayed contact form (email/WhatsApp); there is no scheduling database and no admin login area. One lightweight AI feature is included: a FAQ/concierge chat widget grounded strictly in the site's own content.
+
+Design direction: warm-but-institutional trust palette (deep blue `#1E5A8E` primary, warm amber `#F2A93B` accent, off-white background `#FAFAF8`, dark slate text `#1E2A38`), Poppins for headings and Inter for body text, generous whitespace, rounded card components, and bright natural-light photography — never generic dark-mode SaaS styling, and never posed stock photography of non-Indian classrooms. Respect the confirmed WCAG AA contrast pairings for every color combination used.
+
+Pages: Home, About, Academics, Admissions, Faculty, Facilities, Gallery, Contact — plus a 404 page. The homepage should flow hero → why-this-school cards → academics snapshot → facilities strip → admissions CTA with an honestly-framed approximate fee range ("starting from ~₹3,459/month for Nursery, confirm exact structure with admissions — do not present as final") → reviews placeholder (populate only with real, permission-cleared reviews, never fabricated) → FAQ → final CTA with an embedded map. Do not invent rankings, awards, staff names/credentials, or statistics anywhere; anything not sourced from research must be a clearly commented placeholder for the client to fill in before launch.
+
+Reference research briefly rather than restating it: this is a single-campus build (Pal only) distinct from OCSE's other Jodhpur campuses (Banar/Jodhpur Cantt, Shastri Nagar, Chopasni), so NAP data, phone number, and copy must stay specific to the Pal address and not blend in facts from the other campuses.
+
+The final prompt must instruct Emergent to:
+- Build the full responsive site per the breakpoints, branding, palette, and typography above
+- Build exactly the pages listed, with Tier A functionality only (lead-capture form → email/WhatsApp relay, no persisted booking data)
+- Ship animations (scroll reveals, hover states, sticky nav, mobile menu) that respect `prefers-reduced-motion`
+- Use only realistic, clearly-commented placeholder content where research didn't yield a verified fact — no fabricated reviews, stats, or credentials
+- Use licensed/placeholder imagery only, never GBP photos without confirmed permission
+- Meet the performance budget (Lighthouse ≥90 mobile/≥95 desktop, ≤200KB gzipped initial route JS, WebP/AVIF with responsive srcset and lazy-loading, LCP ≤2.5s on simulated 4G, CLS ≤0.1) and the caching headers specified
+- Meet WCAG 2.2 AA with accessible forms, `aria-live` submission feedback, and an automated axe-core check in CI
+- Implement local SEO: `School`/`EducationalOrganization` schema, meta tags, alt text, `sitemap.xml`, `robots.txt`, OG/Twitter tags, and a query-param-proof canonical URL on every page
+- Build reusable components with hover/loading/success/error/empty states, a 404 page, and an offline fallback banner
+- Keep phone/address/hours fully editable via `site.ts`, never hardcoded elsewhere
+- Embed Google Maps and wire the contact form to a serverless relay
+- Enforce HTTPS, the full security header set, CORS allow-listing the production domain only, Redis-backed rate limiting (not in-memory) on all public endpoints, and a honeypot field on all public forms
+- Validate and sanitize all input server-side; never hardcode secrets/API keys in client-side code
+- Avoid any hidden text, cloaking, or keyword-stuffed filler content
+- Include a Privacy Policy/cookie-consent placeholder wherever data is collected
+- Wire up Sentry (frontend + backend) and a leads audit-trail fallback (Sheet webhook) before handoff
+- Include one unit test for form validation, one Playwright E2E test for the admission-enquiry flow, and an axe-core accessibility assertion in that same E2E run
+- Set up GitHub Actions CI running lint, typecheck, tests, and `npm audit` (blocking on high/critical) on every push, deploying via preview-then-promote with the last 3 production deployments instantly revertible
+- Ship a README covering `site.ts` editing, the URL-override system, and required environment variables
+- Clearly comment every place the client must supply real content (verified photos, real reviews, legal pages, exact fee structure, final facility list) before launch
+- Produce a polished, client-presentable demo
+
+**TECHNICAL REQUIREMENT (include verbatim in the build):**
+
+```
+Build this as a React + Vite + TypeScript project. Centralize ALL
+business-specific info into src/config/site.ts, exported as named
+objects (site, contact, whatsapp, plus category data). Every
+component imports from this file — no business info hardcoded
+elsewhere.
+
+At the top of site.ts, read optional overrides from URL query
+parameters, falling back to defaults:
+
+const params = new URLSearchParams(window.location.search);
+const override = (key: string, fallback: string) => params.get(key) || fallback;
+
+Wire up overrides for at minimum: name, shortName, tagline, phone,
+phoneE164, city, address, whatsappNumber.
+
+Defaults to use:
+  name:        "Orchids Central School of Excellence"
+  shortName:   "OCSE Pal"
+  tagline:     "CBSE Nursery to Class 12, in the heart of Pal, Jodhpur"
+  phone:       "08460280193"
+  phoneE164:   "+918460280193"
+  city:        "Jodhpur"
+  address:     "Kh. No. 462/2, Pal - Sangariya Bypass Road, Abhishek Nagar, Pal, Jodhpur - 342014"
+  whatsappNumber: "918460280193"
+
+E.g. https://yoursite.com/?name=OCSE+Pal&phone=%2B918460280193&city=Jodhpur
+
+Regardless of query params present, render a canonical tag pointing
+to the base URL without query params:
+<link rel="canonical" href="https://yoursite.com/" />
+
+Breakpoints: mobile (base) 320-639px, sm 640-767px, md 768-1023px
+(tablet), lg 1024-1279px, xl 1280px+. Use consistently in Tailwind
+config and component logic.
+
+Scope: implement Tier A (lead-capture) functionality only. Every
+enquiry/admission action submits to a serverless relay function
+that forwards to email/WhatsApp. No database, no scheduling state,
+no admin login area.
+
+Component structure: src/components/{ui,sections,layout}/,
+src/config/site.ts, src/hooks/. Lazy-load below-the-fold sections
+and gallery images via React.lazy + Suspense or native loading="lazy".
+
+Performance: Lighthouse ≥90 mobile / ≥95 desktop; initial route JS
+≤200KB gzipped; images WebP/AVIF with responsive srcset; LCP ≤2.5s
+on simulated 4G; CLS ≤0.1. Static assets cached with
+Cache-Control: public, max-age=31536000, immutable; HTML with
+no-cache. Deploy behind a CDN (Vercel Edge or Cloudflare).
+
+Security: enforce HTTPS with automatic redirect. Add CSP (script-src
+self + declared CDNs only), X-Content-Type-Options: nosniff,
+X-Frame-Options: DENY, Referrer-Policy: strict-origin-when-cross-origin,
+HSTS. CORS on the form-relay endpoint allow-lists only the production
+domain — never a wildcard. Rate-limit the public form endpoint using
+a shared store (Upstash Redis, sliding window, 5 req/min/IP) — do NOT
+use in-memory counters, the function is stateless and this will not
+work. Add a honeypot field to the public form. All input validated
+and sanitized server-side. Never hardcode API keys/tokens/credentials
+in client-side code — read from environment variables on the
+backend/serverless function only.
+
+Monitoring: integrate Sentry on both the frontend (error boundary)
+and the backend/serverless function. Log every successful enquiry
+submission to a fallback store (Sheet webhook) so no lead is lost
+if the primary email/WhatsApp relay fails.
+
+AI integration: INCLUDE a lightweight FAQ/concierge chat widget
+grounded strictly in site.ts content (grades offered, board, fee
+range, facilities, timings, location), calling the LLM via a
+server-side endpoint only (key never exposed client-side),
+rate-limited via the same shared limiter, explicitly instructed to
+defer out-of-scope questions to WhatsApp/call.
+
+Testing & CI: one unit test for form validation logic, one Playwright
+E2E test covering the admission-enquiry submission end-to-end, and
+an axe-core accessibility assertion within that same E2E run (fail
+on critical/serious violations). GitHub Actions workflow running
+lint, typecheck, tests, and npm audit (blocking on high/critical) on
+every push. Deploy via preview-then-promote with the last 3
+production deployments kept instantly revertible.
+
+Accessibility: WCAG 2.2 AA — keyboard navigable, visible focus
+states, labeled form fields, alt text on all images, aria-live="polite"
+region announcing form submission success/error.
+
+Documentation: README.md covering local setup, editing site.ts, the
+URL-override system, and required environment variables.
+```
